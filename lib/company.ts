@@ -11,13 +11,20 @@ export const company = {
   street: "105 East Center Street",
   cityStateZip: "Manchester, CT 06040",
   address: "105 East Center Street, Manchester, CT 06040",
-  // Online 1003 application (same link the current generationmtg.com uses)
-  applyUrl: "https://21779.my1003app.com",
+  // Online 1003 application: exactly the URL the client supplied.
+  // Switch to https:// only after the client confirms the HTTPS address.
+  applyUrl: "http://21779.my1003app.com/",
   nmlsConsumerAccessUrl:
     "https://www.nmlsconsumeraccess.org/EntityDetails.aspx/COMPANY/21779",
   nyDfsRegistration: "208792",
-  // TODO(client): fill in the Florida OFR license number (format MBR####).
-  flLicense: "MBR______",
+  // NEEDS CLIENT CONFIRMATION: Florida OFR mortgage broker license number
+  // (format MBR####). Not found in project files or a reachable official
+  // record. Leave empty until verified; the footer omits the number (no
+  // placeholder) while empty. Do NOT guess.
+  flLicense: "",
+  // NEEDS CLIENT CONFIRMATION: the previous site listed MA as
+  // "1st Generation Mortgage, LLC – MB21779". Confirm which legal entity holds
+  // the Massachusetts license before changing the name or number.
   maLicense: "MB21779",
   foundedYear: 2005,
 } as const;
@@ -47,3 +54,18 @@ export const yearsSinceFounding = () =>
 
 export const RATE_DISCLAIMER =
   "Rates and payments shown are examples only, are not an offer of credit, and may change or not be available at commitment or closing. All loans subject to credit approval.";
+
+// Marketing claims that need client confirmation before they are shown.
+// Each is hidden on public pages while false. Set to true only after the
+// client supplies approved supporting language.
+export const approvedClaims = {
+  // "Jumbo loans up to $15M" and the "$1M – $15M" relocation range
+  jumboUpTo15M: false,
+  // "Broker compensation capped at $10,000"
+  compensationCap10k: false,
+  // "Built-in Reward Program" slide
+  rewardProgram: false,
+  // About page timing claims: "Pre-Approved <4 hours", "CTC <18 Days",
+  // "Close <21 Days (on Conforming Loans)"
+  processTimelines: false,
+} as const;

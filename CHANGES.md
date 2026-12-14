@@ -24,8 +24,30 @@
 - "Almost 40 lenders" now appears once, in the hero. The Loan Programs menu shows all programs, including ARM.
 - Template leftovers are removed: "Northstar Studio" titles, the fake "Trusted by teams at" logos, a fabricated "Cornerstone client" testimonial, and the web-design `/services` pages (they now redirect to `/loan-programs`).
 
+## Final compliance pass (Dec 15)
+Tested on a production build in a real browser, desktop (1366 px) and mobile (375 px): 62 of 64 checks pass. The 2 that fail are the Apply click, which the test sandbox's network blocks; the click requests exactly `http://21779.my1003app.com/`.
+
+- **Florida license (`lib/company.ts`, `components/Footer.tsx`):** the `MBR______` placeholder is removed. `flLicense` is now empty, and the footer prints the Florida line without a number until the verified MBR number is entered. No number was guessed.
+- **Massachusetts (`lib/company.ts`):** unchanged on purpose. A code comment flags the "1st Generation Mortgage, LLC" vs "Generation Mortgage, LLC" question.
+- **New York:** tested on `/apply`, `/contact` and the home form, desktop and mobile. Choosing New York shows the DFS notice and removes the Apply link and the Send button; pressing Enter does not submit either. CT, MA and FL work normally. The NY-to-Florida offer is kept but flagged.
+- **Apply URL (`lib/company.ts`):** now exactly `http://21779.my1003app.com/`. Every Apply button goes through `/apply` first. The state is not passed to the application; there is no documented way to do that.
+- **FAQ:** all 6 questions open their answers, one at a time. No change needed.
+- **Terms of Use (`app/privacy-policy/page.tsx`):** the Privacy Policy pointed to a Terms of Use page that doesn't exist. That reference was removed, and "Submit" now matches the real button, "Send my request". No Terms text was written.
+- **GLBA:** not present. Needs approved text from the client or the lender.
+- **`#contact`:** exactly one id, with no duplicate ids. It scrolls to the form from the home page and from other pages.
+- **Footer (`components/Footer.tsx`):** now lists all 9 programs instead of 6.
+- **Broken links (`app/about/page.tsx`, `app/components/LoanPrograms.tsx`):** the program cards linked to FRM, Home Equity and Reverse Mortgage pages that don't exist. The grids now show the 9 real programs.
+- **Contact hero (`app/contact/page.tsx`):** the dead Unsplash image is replaced with `/img/home.jpg`.
+- **Claims (`lib/company.ts` → `approvedClaims`):** these are hidden until approved; set each switch to `true` to restore it:
+  - Jumbo "up to $15M" and the "$1M – $15M" range.
+  - The $10,000 compensation cap.
+  - The Reward Program slide.
+  - About's "<4 hours / <18 Days / <21 Days" timings.
+  - The unsourced "99% of loan types" line was removed.
+- **SEO:** added `app/robots.ts`, `app/sitemap.ts` (15 URLs), canonical URLs and Open Graph tags on every page (`pageMeta` in `lib/site.ts`), and `app/contact/layout.tsx` and `app/apply/layout.tsx`. Set `NEXT_PUBLIC_SITE_URL` at go-live.
+
 ## Still needed from the client
-1. Florida OFR license number: replace `MBR______` in `lib/company.ts`.
+1. Florida OFR license number: set `flLicense` in `lib/company.ts`.
 2. Confirm the legal name on the MA license (`MB21779`).
 3. Confirm the founder's dates (originating since 1992) and whether "Broker NMLS #346403" meant anything. It was replaced with Gerald's individual NMLS #109955 from the review.
 4. Expand the privacy policy with a GLBA privacy notice, and have counsel review it.

@@ -53,7 +53,7 @@ export function Footer() {
         <div>
           <h3 className="mb-5 text-sm font-semibold">Loan programs</h3>
           <div className="flex flex-col gap-3 text-sm">
-            {loanPrograms.slice(0, 6).map((p) => (
+            {loanPrograms.map((p) => (
               <Link key={p.slug} href={`/loan-programs/${p.slug}`}>
                 {p.title}
               </Link>
@@ -100,8 +100,8 @@ export function Footer() {
             #{company.maLicense}.
           </p>
           <p>
-            Licensed Mortgage Broker – Florida Office of Financial Regulation,
-            License #{company.flLicense}.
+            Licensed Mortgage Broker – Florida Office of Financial Regulation
+            {company.flLicense ? `, License #${company.flLicense}` : ""}.
           </p>
           <p>
             Registered Mortgage Broker – New York State Department of Financial

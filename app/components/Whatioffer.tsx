@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { approvedClaims } from "@/lib/company";
 import {
   User,
   Phone,
@@ -35,7 +36,7 @@ const Whatioffer = () => {
   const [isAnimating, setIsAnimating] = useState(false);
 
   // Generation Mortgage - What We Offer Slides
-  const portfolioSlides = [
+  const allSlides = [
     {
       id: 1,
       title: "Excellence",
@@ -75,7 +76,7 @@ const Whatioffer = () => {
       details: [
         "Government Backed (FHA, VA, USDA)",
         "Conventional & Conforming Loans",
-        "Jumbo Loans (up to $15M)",
+        approvedClaims.jumboUpTo15M ? "Jumbo Loans (up to $15M)" : "Jumbo Loans",
         "Non-QM: DSCR, Bank Statement, 1099 Only",
         "Niche: Foreign National, ITIN, Condotel",
         "HELOC & Home Equity Loans",
@@ -91,7 +92,9 @@ const Whatioffer = () => {
       details: [
         "Personalized service from application to closing",
         "Clear timelines and regular status updates",
-        "Broker compensation capped at $10,000",
+        ...(approvedClaims.compensationCap10k
+          ? ["Broker compensation capped at $10,000"]
+          : []),
         "Ask us to compete with any local bank's Loan Estimate",
         "Licensed in CT, MA and FL; registered in NY",
       ],
@@ -102,11 +105,11 @@ const Whatioffer = () => {
       title: "NY-to-Florida Relocation Jumbo",
       icon: <Star className="w-12 h-12 text-primary" />,
       description:
-        "Moving to Florida? On eligible jumbo purchase loans between $1M and $15M, our origination fee is $5,000. Ask us to compete with any local bank's or credit union's Loan Estimate.",
+        `Moving to Florida? On eligible jumbo purchase loans${approvedClaims.jumboUpTo15M ? " between $1M and $15M" : ""}, our origination fee is $5,000. Ask us to compete with any local bank's or credit union's Loan Estimate.`,
       details: [
         "For buyers relocating to Florida",
         "$5,000 origination fee on eligible loans",
-        "Jumbo purchase loans, $1M – $15M",
+        ...(approvedClaims.jumboUpTo15M ? ["Jumbo purchase loans, $1M – $15M"] : []),
         "Subject to credit approval and program guidelines",
         "Terms may change; ask for current availability",
       ],
@@ -142,6 +145,10 @@ const Whatioffer = () => {
       image: "/img/hero.png",
     },
   ];
+  // Hide the Reward Program slide until the client confirms the program terms.
+  const portfolioSlides = allSlides.filter(
+    (slide) => approvedClaims.rewardProgram || slide.id !== 7,
+  );
 
   useEffect(() => {
     const interval = setInterval(() => {

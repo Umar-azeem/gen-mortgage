@@ -1,13 +1,15 @@
+import { pageMeta } from "@/lib/site";
 import Link from 'next/link'
 import { ArrowUpRight, Building2, FileText, Home, Landmark, Map, RefreshCw, Shield, Activity } from 'lucide-react'
 import { loanPrograms } from '@/app/data/loanPrograms'
 
 const icons = { Home, Shield, Landmark, Building2, RefreshCw, FileText, Activity, Map }
 
-export const metadata = {
-  title: 'Loan Programs',
-  description: 'Explore mortgage programs designed around your goals.',
-}
+export const metadata = pageMeta(
+  'Loan Programs',
+  'Explore mortgage programs designed around your goals.',
+  '/loan-programs',
+)
 
 export default function LoanProgramsPage() {
   return <main className="pt-36">

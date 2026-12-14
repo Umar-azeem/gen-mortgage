@@ -1,3 +1,5 @@
+import { pageMeta } from "@/lib/site";
+import { approvedClaims } from "@/lib/company";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
@@ -26,7 +28,11 @@ import {
   Star,
 } from "lucide-react";
 
-export const metadata = { title: "About Us" };
+export const metadata = pageMeta(
+  "About Us",
+  "Generation Mortgage was founded in 2005 by Gerald Rothman Jr. in Manchester, CT. Licensed in CT, MA and FL; registered in NY. NMLS #21779.",
+  "/about",
+);
 
 const teamMembers = [
   {
@@ -49,28 +55,24 @@ const teamMembers = [
   },
 ];
 
-const loanCategories = [
-  {
-    label: "Conventional Fixed Rate Mortgages (FRM)",
-    slug: "/fixed-rate-frm-loans",
-    icon: Home,
-  },
-  {
-    label: "Adjustable Rate Mortgages (ARM)",
-    slug: "/adjustable-rate-arm-loans",
-    icon: TrendingUp,
-  },
-  { label: "Refinance Mortgage Loans", slug: "/refinance", icon: RefreshCw },
-  { label: "FHA Mortgage Loans", slug: "/fha-loans", icon: Shield },
-  { label: "VA Mortgage Loans", slug: "/va-home-loans", icon: Award },
-  { label: "Jumbo Loans", slug: "/jumbo-loans", icon: BuildingIcon },
-  { label: "Home Equity Loans", slug: "/home-equity-loans", icon: Landmark },
-  {
-    label: "Reverse Mortgage Loans",
-    slug: "/reverse-mortgage-loans",
-    icon: Home,
-  },
-];
+// Cards for the nine approved programs that have pages. (The old list
+// linked to FRM, Home Equity and Reverse Mortgage pages that do not exist.)
+const cardIcons: Record<string, typeof Home> = {
+  "fha-loans": Shield,
+  "va-home-loans": Award,
+  "dpa-loans": Home,
+  "jumbo-loans": BuildingIcon,
+  refinance: RefreshCw,
+  "non-qm-loans": Landmark,
+  "rehab-loans": Home,
+  "usda-loans": Home,
+  "adjustable-rate-arm-loans": TrendingUp,
+};
+const loanCategories = loanPrograms.map((p) => ({
+  label: p.title,
+  slug: p.slug,
+  icon: cardIcons[p.slug] ?? Home,
+}));
 
 const stats = [
   {
@@ -231,12 +233,8 @@ export default function AboutPage() {
           <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
             Find the right mortgage for you
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            We can offer you just about 99% of all mortgage loan types currently
-            in the market.
-          </p>
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {loanCategories.map((category) => {
             const program = loanPrograms.find((p) => p.slug === category.slug);
             const Icon = category.icon;
@@ -444,12 +442,12 @@ export default function AboutPage() {
                     label: "Enter Your Information",
                     desc: "10 minutes",
                   },
-                  { step: "3", label: "Pre-Approved", desc: "<4 hours" },
-                  { step: "4", label: "CTC", desc: "<18 Days" },
+                  { step: "3", label: "Pre-Approved", desc: approvedClaims.processTimelines ? "<4 hours" : "" },
+                  { step: "4", label: "CTC", desc: approvedClaims.processTimelines ? "<18 Days" : "" },
                   {
                     step: "5",
                     label: "Close",
-                    desc: "<21 Days (on Conforming Loans)",
+                    desc: approvedClaims.processTimelines ? "<21 Days (on Conforming Loans)" : "",
                   },
                 ].map((item) => (
                   <div
@@ -461,9 +459,11 @@ export default function AboutPage() {
                     </div>
                     <div>
                       <p className="font-medium">{item.label}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {item.desc}
-                      </p>
+                      {item.desc && (
+                        <p className="text-sm text-muted-foreground">
+                          {item.desc}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}

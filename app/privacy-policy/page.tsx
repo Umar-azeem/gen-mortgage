@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/site";
 import Link from "next/link";
 import {
   Shield,
@@ -14,11 +15,11 @@ import {
   MapPin,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Privacy Policy",
-  description:
-    "Learn how Generation Mortgage collects, uses, and protects your personal information.",
-};
+export const metadata = pageMeta(
+  "Privacy Policy",
+  "Learn how Generation Mortgage collects, uses, and protects your personal information.",
+  "/privacy-policy",
+);
 
 const sections = [
   {
@@ -51,7 +52,7 @@ const sections = [
   {
     icon: Mail,
     title: "SMS Disclosure",
-    content: `By clicking "Submit," you agree to Generation Mortgage's Terms of Use and Privacy Policy. You consent to receive phone calls and SMS messages from Generation Mortgage to provide updates on your inquiry and/or for marketing purposes. Message frequency depends on your activity. You may opt-out by texting "STOP". Message and data rates may apply. Reply "HELP" to receive help.`,
+    content: `By clicking "Send my request," you agree to Generation Mortgage's Privacy Policy. You consent to receive phone calls and SMS messages from Generation Mortgage to provide updates on your inquiry and/or for marketing purposes. Message frequency depends on your activity. You may opt-out by texting "STOP". Message and data rates may apply. Reply "HELP" to receive help.`,
     list: [
       "Receive text messages and notifications from Generation Mortgage.",
       "Allow us to use your information in compliance with this Privacy Policy.",

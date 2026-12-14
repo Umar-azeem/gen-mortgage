@@ -30,7 +30,7 @@ export default function ContactPage() {
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
             style={{
               backgroundImage:
-                "url('https://images.unsplash.com/photo-1560520653-9e0e4c89a7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                "url('/img/home.jpg')",
             }}
           />
           {/* Gradient Overlay with opacity */}

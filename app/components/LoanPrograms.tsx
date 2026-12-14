@@ -12,29 +12,24 @@ import {
 import { loanPrograms } from "@/app/data/loanPrograms";
 import Link from "next/link";
 
-const loanCategories = [
-  {
-    label: "Conventional Fixed Rate Mortgages (FRM)",
-    slug: "/fixed-rate-frm-loans",
-    icon: Home,
-  },
-  {
-    label: "Adjustable Rate Mortgages (ARM)",
-    slug: "/adjustable-rate-arm-loans",
-    icon: TrendingUp,
-  },
-  { label: "Refinance Mortgage Loans", slug: "/refinance", icon: RefreshCw },
-  { label: "FHA Mortgage Loans", slug: "/fha-loans", icon: Shield
-   },
-  { label: "VA Mortgage Loans", slug: "/va-home-loans", icon: Award },
-  { label: "Jumbo Loans", slug: "/jumbo-loans", icon: Building2 },
-  { label: "Home Equity Loans", slug: "/home-equity-loans", icon: Landmark },
-  {
-    label: "Reverse Mortgage Loans",
-    slug: "/reverse-mortgage-loans",
-    icon: Home,
-  },
-];
+// Cards for the nine approved programs that have pages. (The old list
+// linked to FRM, Home Equity and Reverse Mortgage pages that do not exist.)
+const cardIcons: Record<string, typeof Home> = {
+  "fha-loans": Shield,
+  "va-home-loans": Award,
+  "dpa-loans": Home,
+  "jumbo-loans": Building2,
+  refinance: RefreshCw,
+  "non-qm-loans": Landmark,
+  "rehab-loans": Home,
+  "usda-loans": Home,
+  "adjustable-rate-arm-loans": TrendingUp,
+};
+const loanCategories = loanPrograms.map((p) => ({
+  label: p.title,
+  slug: p.slug,
+  icon: cardIcons[p.slug] ?? Home,
+}));
 function LoanPrograms() {
   return (
     <>
@@ -51,7 +46,7 @@ function LoanPrograms() {
             solution.
           </p>
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {loanCategories.map((category) => {
             const program = loanPrograms.find((p) => p.slug === category.slug);
             const Icon = category.icon;

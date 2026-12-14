@@ -1,10 +1,11 @@
+import { pageMeta } from "@/lib/site";
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, Check, ChevronRight, Home } from 'lucide-react'
 import { loanSlugs, getLoanProgram, programSteps } from '@/app/data/loanPrograms'
 
 export function generateStaticParams() { return loanSlugs }
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const program = getLoanProgram(slug); return program ? { title: program.title, description: program.description } : {} }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const program = getLoanProgram(slug); return program ? pageMeta(program.title, program.description, `/loan-programs/${program.slug}`) : {} }
 
 export default async function LoanProgramPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
