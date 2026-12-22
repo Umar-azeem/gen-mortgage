@@ -340,7 +340,6 @@ export type LoanProgramStep = {
   title: string;
   description: string;
 };
-export type LoanProgramTestimonial = { name: string; text: string };
 
 export function programSteps(program: LoanProgram): LoanProgramStep[] {
   return [
@@ -363,11 +362,4 @@ export function programSteps(program: LoanProgram): LoanProgramStep[] {
     },
   ];
 }
-export function programTestimonial(
-  program: LoanProgram,
-): LoanProgramTestimonial {
-  return {
-    name: "A Cornerstone client",
-    text: `The ${program.shortTitle} conversation was clear, personal, and much easier than we expected.`,
-  };
-}
+

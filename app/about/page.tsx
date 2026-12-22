@@ -41,7 +41,7 @@ const teamMembers = [
     email: "jerry@generationmtg.com",
     phone: "860-812-0252",
     nmls: "NMLS #109955",
-    image: "/img/c.png",
+    image: "", // add the approved headshot of Gerald Rothman Jr.
     bio: "Gerald founded Generation Mortgage in 2005 in Manchester, CT. He is dedicated to creating a client-focused mortgage experience built on excellence, transparency, and honesty.",
   },
   {
@@ -50,7 +50,7 @@ const teamMembers = [
     email: "jerry@generationmtg.com",
     phone: "860-812-0252",
     nmls: "NMLS #135966",
-    image: "/img/eb.jpg",
+    image: "", // add the approved headshot of Dustin Mack
     bio: "Dustin joined Generation Mortgage in 2010 and worked strategically with Jerry to put a client-focused mortgage experience into effect.",
   },
 ];
@@ -80,11 +80,15 @@ const stats = [
     label: "Since 2005",
     description: `${new Date().getFullYear() - 2005} years in business`,
   },
-  {
-    icon: Clock,
-    label: "Since 1992",
-    description: "Founder originating mortgages",
-  },
+  ...(approvedClaims.founderSince1992
+    ? [
+        {
+          icon: Clock,
+          label: "Since 1992",
+          description: "Founder originating mortgages",
+        },
+      ]
+    : []),
   { icon: BadgeCheck, label: "NMLS #21779", description: "Company license ID" },
   { icon: Heart, label: "CT · MA · FL · NY", description: "Licensed / registered" },
 ];
@@ -97,7 +101,13 @@ export default function AboutPage() {
       {/* Company Stats Banner */}
       <section className="bg-primary/5 border-y border-primary/10 py-8">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div
+            className={`grid gap-4 ${
+              stats.length === 4
+                ? "grid-cols-2 md:grid-cols-4"
+                : "grid-cols-1 sm:grid-cols-3"
+            }`}
+          >
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
                 <stat.icon className="mx-auto size-8 text-primary mb-2" />
@@ -153,7 +163,9 @@ export default function AboutPage() {
                   Manchester, CT
                   <br />
                   <span className="font-semibold">Founder:</span> Gerald
-                  Rothman Jr., originating mortgages since 1992
+                  Rothman Jr.
+                  {approvedClaims.founderSince1992 &&
+                    ", originating mortgages since 1992"}
                   <br />
                   <span className="font-semibold">Founder NMLS ID:</span>{" "}
                   #109955
@@ -354,12 +366,14 @@ export default function AboutPage() {
               >
                 <div className="flex items-start gap-5">
                   <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border-2 border-primary/20">
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      className="object-cover"
-                    />
+                    {member.image && (
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        className="object-cover"
+                      />
+                    )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="text-lg font-semibold">{member.name}</h3>

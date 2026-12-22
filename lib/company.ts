@@ -68,4 +68,8 @@ export const approvedClaims = {
   // About page timing claims: "Pre-Approved <4 hours", "CTC <18 Days",
   // "Close <21 Days (on Conforming Loans)"
   processTimelines: false,
+  // About page "Since 1992" / "originating mortgages since 1992". Conflicts
+  // with the founder's bio on generationmtg.com/our-team (one year as a loan
+  // officer before founding the company in 2005).
+  founderSince1992: false,
 } as const;

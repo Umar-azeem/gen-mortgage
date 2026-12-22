@@ -53,3 +53,14 @@ Tested on a production build in a real browser, desktop (1366 px) and mobile (37
 4. Expand the privacy policy with a GLBA privacy notice, and have counsel review it.
 5. The relocation-jumbo offer was marked "Valid through Q2 2026." Confirm it is still offered.
 6. Have compliance counsel confirm the state items before publishing.
+
+## Client-data isolation audit (Dec 22)
+Checked against generationmtg.com (About, Team, Contact, FAQs, Products).
+
+- **Images removed:** another professional's award badge, four headshots (plus one duplicate) that do not match the company's published team photos, and the v0 template icons. No visible page used them.
+- **Images edited:** an unrelated name was cleared from the badge in `ani.png`; hidden author data was stripped from `mb.png` (picture unchanged).
+- **About page:** the "since 1992" claim is hidden behind `approvedClaims.founderSince1992` because it conflicts with the founder's published bio.
+- **Team data (`app/about/page.tsx`):** headshot paths are blank until approved photos are supplied. The team section is still commented out.
+- **Dead code removed:** `app/services`, `app/Refinance`, `Capabilities.tsx`, the leftover testimonial helper and the unused `services` list. The redirects in `next.config.mjs` still work.
+- **README:** another project's name was removed.
+- Dustin Mack (joined 2010) is confirmed by the company's own site and stays.
